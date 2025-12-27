@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Incredible India – States & Monuments</title>
+
+<style>
+body {
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  background: #fff8f0;
+  color: #333;
+}
+
+/* Header */
+header {
+  background: #ff5722;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+}
+
+nav {
+  margin-top: 10px;
+}
+
+nav a {
+  color: white;
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* Section */
+section {
+  max-width: 1100px;
+  margin: auto;
+  padding: 30px 20px;
+}
+
+h2 {
+  color: #d84315;
+  border-bottom: 2px solid #ffccbc;
+  padding-bottom: 10px;
+}
+
+/* Search */
+input[type="text"] {
+  width: 100%;
+  padding: 12px;
+  margin: 20px 0;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+/* State Card */
+.state {
+  background: #fff3e0;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.state h3 {
+  margin: 0;
+  padding: 15px;
+  cursor: pointer;
+  background: #ff7043;
+  color: white;
+  border-radius: 8px 8px 0 0;
+}
+
+.places {
+  display: none;
+  padding: 15px;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.place {
+  flex: 1 1 300px;
+  background: white;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+.place img {
+  width: 100%;
+  border-radius: 6px;
+}
+
+/* Footer */
+footer {
+  background: #ff5722;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  margin-top: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Incredible India</h1>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#states">States</a>
+    <a href="#quiz">Quiz</a>
+  </nav>
+</header>
+
+<section id="home">
+  <h2>Unity in Diversity</h2>
+  <p>
+    India is home to 28 states and 8 union territories, each offering unique
+    monuments, landscapes, cultures, and traditions.
+  </p>
+</section>
+
+<section id="states">
+  <h2>State-wise Famous Places & Monuments</h2>
+
+  <input type="text" id="search" placeholder="Search state or monument..." onkeyup="filterStates()">
+
+  <div id="stateContainer"></div>
+</section>
+</section>
+
+  
+  <section id="quiz">
+    <h2>Culture Quiz</h2>
+    <p>Which festival is known as the Festival of Lights?</p>
+    <form>
+      <label><input type="radio" name="q1" value="holi"> Holi</label><br>
+      <label><input type="radio" name="q1" value="diwali"> Diwali</label><br>
+      <label><input type="radio" name="q1" value="eid"> Eid</label><br>
+      <label><input type="radio" name="q1" value="pongal"> Pongal</label><br><br>
+      <button type="button" onclick="checkAnswer()">Submit</button>
+    </form>
+    <p id="result"></p>
+  </section>
+
+
+<footer>
+  <p>© 2025 Incredible India | Designed with </p>
+</footer>
+
+<script>
+
+const states = [
+  {
+    name: "Uttar Pradesh",
+    places: [
+      {
+        title: "Taj Mahal",
+        img: "https://upload.wikimedia.org/wikipedia/commons/d/da/Taj-Mahal.jpg",
+        desc: "World-famous monument of love in Agra."
+      },
+      {
+        title: "Varanasi Ghats",
+        img: "https://images.lonelyplanetitalia.it/uploads/gettyrf-827065008?q=80&p=slider&s=5595667a6e1e401506daa05413bd405b",
+        desc: "Spiritual heart of India."
+      }
+    ]
+  },
+  {
+    name: "Delhi",
+    places: [
+      {
+        title: "Qutub Minar",
+        img: "https://i.pinimg.com/736x/ea/14/1b/ea141b79a31235e0dd09f87d7a2560a6--india-blog.jpg",
+        desc: "Tallest brick minaret in the world."
+      },
+      {
+        title: "Red Fort",
+        img: "https://thefederal.com/h-upload/2023/12/08/383352-red-fort-delhi.jpg",
+        desc: "Historic Mughal fort."
+      }
+    ]
+  },
+  {
+    name: "Rajasthan",
+    places: [
+      {
+        title: "Hawa Mahal",
+        img: "https://www.e-architect.com/wp-content/uploads/2023/08/hawa-mahal-magnificent-fort-rajasthan-x150823-pi.jpg",
+        desc: "Palace of Winds in Jaipur."
+      },
+      {
+        title: "Amer Fort",
+        img: "https://www.oyorooms.com/blog/wp-content/uploads/2017/10/Famous-Forts-in-India-1.jpg",
+        desc: "Majestic hilltop fort."
+      }
+    ]
+  },
+  {
+    name: "Karnataka",
+    places: [
+      {
+        title: "Hampi",
+        img: "https://karnatakatourism.org/wp-content/uploads/2020/06/Stone-Chariot-Hampi-heritage-land.jpg",
+        desc: "Ruins of Vijayanagara Empire."
+      }
+    ]
+  },
+  { name:"Bihar", places:[
+{title:"Mahabodhi Temple",img."},
+:"https://th.bing.com/th/id/R.e237f3da1b5f7b0691cfbbca8ea1cd70?rik=96C25ozLA5RxHA&riu=http%3a%2f%2ftoursmaps.com%2fwp-content%2fuploads%2f2017%2f05%2fmahabodhi-temple-india_1.jpg&ehk=5XhrCCTP9RkfQY2Yrfs0SqeJtQUpU8u00ude8jGRfY8%3d&risl=&pid=ImgRaw&r=0",desc:"Buddha attained enlightenment here
+{title:"Nalanda University",img:"https://images.herzindagi.info/image/2024/Jun/nalanda-university-revival.jpg",desc:"Ancient world-famous university."}
+]},
+
+{ name:"Goa", places:[{title:"Goa beach",img:"https://images.lonelyplanetitalia.it/static/places/goa-96.jpg?q=80&s=675fc45973f0c856bb02178b4136742c",desc:"UNESCO World Heritage Site."}]},
+
+{ name:"Gujarat", places:[
+  {title:"Statue of Unity",img:"https://upload.wikimedia.org/wikipedia/commons/1/1e/Statue_of_Unity.jpg",desc:"World’s tallest statue."}]},
+
+{ name:"Haryana", places:[
+  {title:"Kurukshetra",img:"https://upload.wikimedia.org/wikipedia/commons/4/4e/Brahma_Sarovar_Kurukshetra.jpg",desc:"Land of Mahabharata."}]},
+
+  { name:"Himachal Pradesh", places:[
+    {title:"Shimla",img:"https://upload.wikimedia.org/wikipedia/commons/1/1a/Shimla_city.jpg",desc:"Queen of hills."}]},
+
+{ name:"Jharkhand", places:[
+  {title:"Betla National Park",img:"https://upload.wikimedia.org/wikipedia/commons/5/5f/Betla_Fort.jpg",desc:"Historic fort & wildlife."}]},
+
+{ name:"Karnataka", places:[
+  {title:"Hampi",img:"https://upload.wikimedia.org/wikipedia/commons/4/4e/Hampi_Virupaksha_Temple.jpg",desc:"Vijayanagara Empire ruins."}]},
+
+{ name:"Kerala", places:[
+  {title:"Alleppey Backwaters",img:"https://upload.wikimedia.org/wikipedia/commons/3/33/Alappuzha_Backwaters.jpg",desc:"Venice of the East."}]},
+
+{ name:"Madhya Pradesh", places:[
+  {title:"Khajuraho Temples",img:"https://upload.wikimedia.org/wikipedia/commons/4/47/Khajuraho_Temple.jpg",desc:"Famous for sculptures."}]},
+
+{ name:"Maharashtra", places:[
+  {title:"Ajanta & Ellora",img:"https://upload.wikimedia.org/wikipedia/commons/0/0f/Ellora_Caves.jpg",desc:"Rock-cut caves."}]},
+
+{ name:"Manipur", places:[
+  {title:"Loktak Lake",img:"https://upload.wikimedia.org/wikipedia/commons/3/3f/Loktak_Lake.jpg",desc:"Floating islands."}]},
+
+{ name:"Andhra Pradesh", places:[{title:"Tirupati Temple",img:"https://wallpapercave.com/wp/wp2015413.jpg",desc:"One of the richest temples in the world."}]},
+{ name:"Arunachal Pradesh", places:[{title:"Tawang Monastery",img:"https://upload.wikimedia.org/wikipedia/commons/1/1f/Tawang_Monastery.jpg",desc:"Largest monastery in India."}]},
+{ name:"Assam", places:[{title:"Kaziranga National Park",img:"https://upload.wikimedia.org/wikipedia/commons/8/8b/Kaziranga_Rhino.jpg",desc:"Home of one-horned rhinoceros."}]},
+
+
+]
+
+
+
+
+
+const container = document.getElementById("stateContainer");
+
+states.forEach(state => {
+  const stateDiv = document.createElement("div");
+  stateDiv.className = "state";
+
+  stateDiv.innerHTML = `
+    <h3 onclick="toggle(this)">${state.name}</h3>
+    <div class="places">
+      ${state.places.map(p => `
+        <div class="place">
+          <img src="${p.img}">
+          <h4>${p.title}</h4>
+          <p>${p.desc}</p>
+        </div>
+      `).join("")}
+    </div>
+  `;
+  container.appendChild(stateDiv);
+});
+
+
+function toggle(el) {
+  const places = el.nextElementSibling;
+  places.style.display = places.style.display === "flex" ? "none" : "flex";
+}
+
+
+function filterStates() {
+  const value = document.getElementById("search").value.toLowerCase();
+  document.querySelectorAll(".state").forEach(state => {
+    state.style.display = state.innerText.toLowerCase().includes(value)
+      ? "block"
+      : "none";
+  });
+}
+
+    function checkAnswer() {
+      const answer = document.querySelector('input[name="q1"]:checked');
+      const result = document.getElementById("result");
+      if (answer && answer.value === "diwali") {
+        result.textContent = "Correct! Diwali is the festival of lights.";
+        result.style.color = "green";
+      } else {
+        result.textContent = "Oops! Try again.";
+        result.style.color = "red";
+      }
+    }
+  </script>
+
+</body>
+</html>
